@@ -1,0 +1,33 @@
+# Files Docker must not send into the build context (and so can never end up
+# in an image). The Dockerfile only needs pom.xml and src/.
+
+# Secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+client_secret*.json
+credentials*.json
+token*.json
+
+# Build output (the image builds its own jar)
+target/
+
+# Maven wrapper (the build image already has Maven 3.9.16)
+.mvn/
+mvnw
+mvnw.cmd
+
+# Docker, Git and editor files
+Dockerfile
+.dockerignore
+.git
+.gitignore
+.gitattributes
+.idea/
+.vscode/
+*.iml
+HELP.md
+*.log

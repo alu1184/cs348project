@@ -1,0 +1,36 @@
+# backend/.gitignore and frontend/.gitignore also apply within their folders.
+
+# --- Secrets and local environment files (never commit) ---
+.env
+.env.*
+!.env.example
+
+# --- Build output and dependencies ---
+backend/target/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+*.class
+
+# --- Database dumps and backups (database/schema.sql stays tracked) ---
+*.dump
+*.backup
+*.bak
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+
+# --- OS and editor files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.iml
+.vscode/
+.cursor/
+.claude/settings.local.json
+
+# --- Course handouts (instructor material, not project source) ---
+project_guidelines/

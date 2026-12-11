@@ -1,0 +1,29 @@
+# Keep the build context small and free of secrets. The image installs its
+# own dependencies and runs its own build.
+
+# Dependencies and build output
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment files (may hold secrets)
+.env
+.env.*
+
+# Docker, Git, editor and tooling files
+Dockerfile
+.dockerignore
+.git
+.gitignore
+.vscode
+.idea
+.vercel
+AGENTS.md
+*.log
+npm-debug.log*
+.DS_Store
+*.pem

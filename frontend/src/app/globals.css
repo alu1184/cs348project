@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Components use these semantic names (bg-surface, text-fg,
+ * border-line, bg-danger-soft, ...) instead of raw Tailwind colors, so the
+ * whole app follows the operating system's light or dark mode consistently.
+ */
+:root {
+  color-scheme: light;
+
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --subtle: #f1f3f6;
+  --line: #e4e7ec;
+  --line-strong: #d0d5dd;
+
+  --fg: #101828;
+  --fg-muted: #475467;
+  --fg-subtle: #8a93a3;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eef4ff;
+  --accent-fg: #1d4ed8;
+
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+
+  /* Tones: a soft background plus a readable foreground on top of it. */
+  --info-soft: #eef4ff;
+  --info-fg: #1d4ed8;
+  --pro-soft: #f4f0ff;
+  --pro-fg: #6d28d9;
+  --warn-soft: #fff7e6;
+  --warn-fg: #b45309;
+  --success-soft: #ecfdf3;
+  --success-fg: #047857;
+  --danger-soft: #fef2f2;
+  --danger-fg: #b91c1c;
+  --orange-soft: #fff4ed;
+  --orange-fg: #c2410c;
+  --neutral-soft: #f1f3f6;
+  --neutral-fg: #475467;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-pop: 0 8px 24px rgb(16 24 40 / 0.12), 0 2px 6px rgb(16 24 40 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --canvas: #0c0e13;
+    --surface: #14171e;
+    --subtle: #1b1f28;
+    --line: #262b36;
+    --line-strong: #343b48;
+
+    --fg: #e7e9ee;
+    --fg-muted: #a2a9b6;
+    --fg-subtle: #6c7383;
+
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgb(59 130 246 / 0.16);
+    --accent-fg: #93c5fd;
+
+    --danger: #dc2626;
+    --danger-hover: #ef4444;
+
+    --info-soft: rgb(59 130 246 / 0.16);
+    --info-fg: #93c5fd;
+    --pro-soft: rgb(139 92 246 / 0.18);
+    --pro-fg: #c4b5fd;
+    --warn-soft: rgb(245 158 11 / 0.16);
+    --warn-fg: #fcd34d;
+    --success-soft: rgb(16 185 129 / 0.16);
+    --success-fg: #6ee7b7;
+    --danger-soft: rgb(239 68 68 / 0.16);
+    --danger-fg: #fca5a5;
+    --orange-soft: rgb(249 115 22 / 0.16);
+    --orange-fg: #fdba74;
+    --neutral-soft: #222733;
+    --neutral-fg: #a2a9b6;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-info-soft: var(--info-soft);
+  --color-info-fg: var(--info-fg);
+  --color-pro-soft: var(--pro-soft);
+  --color-pro-fg: var(--pro-fg);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-fg: var(--warn-fg);
+  --color-success-soft: var(--success-soft);
+  --color-success-fg: var(--success-fg);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-fg: var(--danger-fg);
+  --color-orange-soft: var(--orange-soft);
+  --color-orange-fg: var(--orange-fg);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-neutral-fg: var(--neutral-fg);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Form controls follow the theme everywhere, including in older modals. */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: var(--surface);
+  color: var(--fg);
+  border-color: var(--line-strong);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-subtle);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}

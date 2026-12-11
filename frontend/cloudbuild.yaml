@@ -1,0 +1,16 @@
+# Builds the frontend image on Google Cloud Build. The backend URL has to be
+# passed in at build time because Next.js inlines NEXT_PUBLIC_* variables into
+# the browser JavaScript (see Dockerfile). Used by:
+#   gcloud builds submit frontend --config frontend/cloudbuild.yaml \
+#     --substitutions=_API_URL=<backend URL>,_IMAGE=<image name>
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - NEXT_PUBLIC_API_BASE_URL=${_API_URL}
+      - -t
+      - ${_IMAGE}
+      - .
+images:
+  - ${_IMAGE}
